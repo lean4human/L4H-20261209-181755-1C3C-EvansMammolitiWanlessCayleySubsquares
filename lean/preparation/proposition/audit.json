@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ambient group may be infinite as explicitly stated on p. 9. Either empty input set makes its corresponding strict bound impossible.",
+      "clause": "ambient-group-and-finite-indices",
+      "conclusion": "Finite containing row and column sets are sought inside the same Cayley table on G, with its original cell values.",
+      "definitions": "The Cayley cell at row x and column y is the ordered group product xy. Finset models sets of distinct indices.",
+      "dependencies": "The target uses Mathlib pointwise Finset multiplication and the group laws to represent Cayley cells and cancellation.",
+      "hypotheses": "Group is the only mathematical structure required on G. DecidableEq supplies finite-set operations and is classically available for every G.",
+      "nonvacuity": "Taking X and Y both equal to the singleton identity works in any group, including an infinite noncommutative one.",
+      "quantifiers": "The target universally quantifies over any group G in universe u and over each finite row set X and finite column set Y.",
+      "scope_and_credit": "Section 4, p. 9 of Evans, Mammoliti, and Wanless explicitly specifies finite rectangles in possibly infinite groups. Theorem 4.3 takes the abelian subcase.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either set is empty then the product is empty. The two strict premises force both input sets to be nonempty and hence m positive.",
+      "clause": "distinct-product-symbols",
+      "conclusion": "The output dimensions both use this card, and its row and column symbol sets equal the very same pointwise product.",
+      "definitions": "Pointwise Finset multiplication forms the set of ordered products and card counts distinct elements. Repeated cell symbols therefore contribute only once.",
+      "dependencies": "Mathlib.Algebra.Group.Pointwise.Finset.Basic supplies Finset multiplication and the membership semantics used to identify XY.",
+      "hypotheses": "The two bounds use the same product-set cardinality formed from the original row and column sets, without an independent parameter m.",
+      "nonvacuity": "In the additive group of integers, X = Y = {0,1} gives three symbols in four cells, illustrating distinct counting even outside the two-bound regime.",
+      "quantifiers": "For each pair of finite input sets, the product includes xy for every x in X and every y in Y and determines a single m.",
+      "scope_and_credit": "The paragraph following Conjecture 4.1 on p. 9 specifies exactly m different symbols and gives XY with row factors on the left.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both bounds are strict. Examples 4.1 and 4.2, p. 9, show failure at row equality with the column bound strict, and at column equality with the row bound strict, respectively.",
+      "clause": "strict-row-and-column-bounds",
+      "conclusion": "The two Lean arrows require both given bounds for the existence conclusion. This is the affirmative implication posed by Conjecture 4.1.",
+      "definitions": "Writing alpha = |X|/m and beta = |Y|/m recovers the row and column ratios in the paper for the positive symbol count m.",
+      "dependencies": "Nonempty finite input sets make the product nonempty. Positive-denominator arithmetic then compares the paper ratios with the natural-number card bounds.",
+      "hypotheses": "Multiplying the row and column ratio inequalities by their positive denominators gives m < 2|X| and 2m < 3|Y|, respectively.",
+      "nonvacuity": "For X = Y = {1_G}, the distinct symbol count is one and the inequalities read 1 < 2 and 2 < 3.",
+      "quantifiers": "Both premises apply simultaneously to each universally quantified pair X and Y before the subsquare witnesses are chosen.",
+      "scope_and_credit": "The thresholds come from Evans, Mammoliti, and Wanless, Conjecture 4.1. Theorem 4.5 imposes a different condition, including alpha/2 + beta > 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict bounds force m positive. The inclusions allow equality and thus cover input rectangles that are already Latin subsquares.",
+      "clause": "containing-finite-index-sets-of-order-m",
+      "conclusion": "The inclusions preserve all original cells at their original indices. The two card equalities make the containing rectangle square of order m.",
+      "definitions": "The witness R indexes the rows, C indexes the columns, and each cardinality equals the number of original symbols.",
+      "dependencies": "Finset subset and card encode containment and size. The remaining two conjuncts give the Latin property for these same witnesses.",
+      "hypotheses": "The witnesses are required under both density bounds on the input rectangle. The input row and column inclusions have the orientation X ⊆ R and Y ⊆ C.",
+      "nonvacuity": "For identity-singleton inputs the original rectangle is already an order-one subsquare, with R = X and C = Y.",
+      "quantifiers": "For every qualifying pair X and Y, there exist two finite subsets R and C of the same group G.",
+      "scope_and_credit": "Section 4, p. 9 requires containment in an m by m subsquare of L. Theorem 4.1 on p. 10 discusses a separate embedding into some Latin square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The slice quantifies only over witness rows. With m positive and both witness cards equal to m, the row and column sets are nonempty.",
+      "clause": "row-slices-enumerate-original-symbols",
+      "conclusion": "Equality supplies every original symbol in each row and excludes any additional symbol. Left cancellation gives exactly one column for each symbol.",
+      "definitions": "The product {r} times C is exactly the image of C under left multiplication by r, hence the symbols in row r of the restriction.",
+      "dependencies": "The meaning of pointwise multiplication and the left cancellation law in G jointly identify set equality with the row Latin condition.",
+      "hypotheses": "The row clause shares the witnesses obtained under both bounds and uses the original product of X and Y as its right hand side.",
+      "nonvacuity": "For singleton identity witnesses the product of the fixed row singleton with the column singleton gives the sole original symbol.",
+      "quantifiers": "The equality is required for every r in the existential row set R, with the same column set C used for all those rows.",
+      "scope_and_credit": "Section 1, pp. 1–2 defines Latin squares and subsquares. Section 4, p. 9 asks that an extension stay on the same symbols.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The clause is meaningful for all columns in C and m is positive under the two premises. No commutativity is needed when the product is on the right.",
+      "clause": "column-slices-enumerate-original-symbols",
+      "conclusion": "Equality supplies every original symbol in each column and excludes any additional symbol. Right cancellation gives exactly one row for each symbol.",
+      "definitions": "The product R times {c} is exactly the image of R under right multiplication by c, hence the symbols in column c of the restriction.",
+      "dependencies": "Pointwise product membership and right cancellation in G turn the symbol-set equality into the required column Latin condition.",
+      "hypotheses": "The column clause shares the containing witness sets and retains the original row-times-column product XY in its original order.",
+      "nonvacuity": "For singleton identity witnesses the product of the row singleton with the fixed column singleton gives the sole original symbol.",
+      "quantifiers": "The equality is required for every c in the existential column set C, with the same row set R used for all those columns.",
+      "scope_and_credit": "The column requirement is the other half of the Latin subsquare definition on pp. 1–2 and uses the same symbols as specified on p. 9.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f46a8147f35b847b4e2ba3a579baa0e8d2f04c287b330e18c5773616adb0a76",
+  "repository": "lean4human/L4H-20261209-181755-1C3C-EvansMammolitiWanlessCayleySubsquares",
+  "reviewer_operation": "site-review-W-X8rVsd-Qia50MYUt0MMVDYPqRLR3_0AkfB_UUQOcE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the arbitrary ambient group and finite indices, the ordered product set and count of distinct symbols, both strict density constraints, both containing index sets of order m, and the original-symbol condition separately for every row and every column. These are all requirements of Conjecture 4.1 read with its surrounding paragraphs and the definition in Section 1. The conditions imply positive m, and the two cancellation laws yield the exact-once reading. The paper’s partial results and its separate question about embedding into some Latin square do not change the frozen implication.",
+  "source_digest": "6290720ef0811668dd576b9f0de13a119b85548bf4bc718e97b2eeb0e4f3188e",
+  "target_id": "proposition"
+}

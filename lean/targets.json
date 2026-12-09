@@ -24,6 +24,30 @@
           "value": "这一猜想给出两个严格的密度门槛，保证凯莱表中的有限矩形可以扩张为使用同一符号集的拉丁子方。例 4.1 与例 4.2 分别说明，即使另一个门槛保持严格，取等号也可能使结论失效。"
         }
       },
+      "review": {
+        "boundary_cases": "The premises exclude empty X, empty Y and m = 0. Examples 4.1 and 4.2 show why replacing either strict inequality by a weak one is invalid.",
+        "correspondence": {
+          "conclusion": "The original rows and columns lie in finite sets of size m each, on which every row and column enumerates the original symbols exactly once.",
+          "correspondence": "Finset subset and card capture containment and rectangular order. Pointwise equalities give existence and exclusion for each row and column symbol, and left and right cancellation give uniqueness.",
+          "definitions": "A row index x and a column index y determine the entry xy. The finite product set XY gives the symbols, and m is its cardinality.",
+          "hypotheses": "X and Y are finite subsets of an arbitrary group. The strict bounds on |X|/m and |Y|/m are equivalent to the two natural-number card inequalities in Target.lean.",
+          "reviewer": "site-review-W-X8rVsd-Qia50MYUt0MMVDYPqRLR3_0AkfB_UUQOcE",
+          "scope": "The frozen target is the affirmative form of the original full conjecture for arbitrary groups, including infinite ones. Theorems 4.1, 4.3, and 4.5 and the separate directions in Section 6 do not add assumptions to this target.",
+          "source_statement": "Conjecture 4.1 and the surrounding paragraphs on arXiv:1911.05912v2, p. 9 give the exact thresholds, distinct-symbol count and ambient-group scope. The definition of subsquare appears on p. 2."
+        },
+        "dependencies": "Target.lean uses Mathlib pointwise finite-set multiplication. The two group cancellation laws connect its set equalities to Latin enumeration. The fixed upstream theorem is attached only as proof evidence.",
+        "domains": "The group carrier is Type u with a Group structure. Decidable equality can be supplied classically for any group, and Finset restricts only the indices, not the carrier.",
+        "evidence": {
+          "audit_sha256": "422e983a9305ba5ff415f20485a8f76a5960c9abab7078b848c8e5f9205878ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f46a8147f35b847b4e2ba3a579baa0e8d2f04c287b330e18c5773616adb0a76"
+        },
+        "nonvacuity": "In any group, taking X = Y = {1_G} gives m = 1 and satisfies both inequalities. The identity row and column give a subsquare of order one.",
+        "preparer": "site-publication-289af75db5ec7190ec45f1533d6b98c3304236bd",
+        "reviewer": "site-review-W-X8rVsd-Qia50MYUt0MMVDYPqRLR3_0AkfB_UUQOcE",
+        "source_sha256": "6290720ef0811668dd576b9f0de13a119b85548bf4bc718e97b2eeb0e4f3188e",
+        "target_digest": "b561f5d76dcf65ff518d6d6e7195a3c8599b351e190edfd4cd029ebc0223eaa7"
+      },
       "source": {
         "authors": [
           "Anthony B. Evans",
@@ -36,7 +60,7 @@
         "revision": "289af75db5ec7190ec45f1533d6b98c3304236bd",
         "sha256": "6290720ef0811668dd576b9f0de13a119b85548bf4bc718e97b2eeb0e4f3188e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b561f5d76dcf65ff518d6d6e7195a3c8599b351e190edfd4cd029ebc0223eaa7"
     }
   }
