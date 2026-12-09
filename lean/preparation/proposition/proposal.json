@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be an arbitrary group with Cayley table $L$, and let $X,Y\\subseteq G$ be finite sets of row and column indices.",
+      "id": "ambient-group-and-finite-indices",
+      "lean_fragment": "∀ (G : Type u) [Group G] [DecidableEq G] (X Y : Finset G),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rectangle on $X\\times Y$ has symbol set $S=XY=\\{xy:x\\in X,\\ y\\in Y\\}$ and $m=|S|$ distinct symbols.",
+      "id": "distinct-product-symbols",
+      "lean_fragment": "(X * Y).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $|X|>m/2$ and $|Y|>2m/3$.",
+      "id": "strict-row-and-column-bounds",
+      "lean_fragment": "(X * Y).card < 2 * X.card →\n    2 * (X * Y).card < 3 * Y.card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist finite sets of rows $R\\supseteq X$ and columns $C\\supseteq Y$ with $|R|=|C|=m$",
+      "id": "containing-finite-index-sets-of-order-m",
+      "lean_fragment": "∃ R C : Finset G,\n      X ⊆ R ∧ Y ⊆ C ∧\n      R.card = (X * Y).card ∧ C.card = (X * Y).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every row and every column of the restriction of $L$ to $R\\times C$ contains each symbol of $S$ exactly once and contains no other symbols.",
+      "id": "row-slices-enumerate-original-symbols",
+      "lean_fragment": "(∀ r ∈ R, ({r} : Finset G) * C = X * Y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every row and every column of the restriction of $L$ to $R\\times C$ contains each symbol of $S$ exactly once and contains no other symbols.",
+      "id": "column-slices-enumerate-original-symbols",
+      "lean_fragment": "(∀ c ∈ C, R * ({c} : Finset G) = X * Y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-289af75db5ec7190ec45f1533d6b98c3304236bd",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 4.1 isolates the strict row threshold one half and column threshold two thirds. Examples 4.1 and 4.2 show that equality at either threshold may fail even with the other inequality strict.",
+      "credit": "Anthony B. Evans, Adam Mammoliti, and Ian M. Wanless posed the full conjecture in the cited version and proved its abelian case as Theorem 4.3. Their Theorem 4.5 gives a different sufficient condition. TrureTuring contributors formalized the full affirmative result in the pinned declaration.",
+      "motivation": "Section 4 asks how dense a finite rectangle in a group Cayley table must be to force an extension inside that table using its original symbols.",
+      "statement": "Let $G$ be an arbitrary group with Cayley table $L$, and let $X,Y\\subseteq G$ be finite sets of row and column indices. The rectangle on $X\\times Y$ has symbol set $S=XY=\\{xy:x\\in X,\\ y\\in Y\\}$ and $m=|S|$ distinct symbols. Suppose $|X|>m/2$ and $|Y|>2m/3$. Prove that this rectangle is contained in an $m\\times m$ Latin subsquare of $L$ on the same symbol set $S$. In other words, there exist finite sets of rows $R\\supseteq X$ and columns $C\\supseteq Y$ with $|R|=|C|=m$ such that every row and every column of the restriction of $L$ to $R\\times C$ contains each symbol of $S$ exactly once and contains no other symbols.",
+      "title": "Evans–Mammoliti–Wanless Conjecture 4.1 on extending dense rectangles in Cayley tables"
+    },
+    "zh": {
+      "contribution": "猜想 4.1 分别给出二分之一和三分之二的严格行列门槛。例 4.1 和例 4.2 表明，任一门槛取等号都可能导致扩张失败，即使另一个仍为严格不等式。",
+      "credit": "Anthony B. Evans、Adam Mammoliti 和 Ian M. Wanless 在所引版本提出完整猜想，并在定理 4.3 证明阿贝尔群情形，在定理 4.5 给出另一充分条件。TrureTuring 贡献者在所引固定声明中形式化了完整命题的肯定解答。",
+      "motivation": "论文第 4 节研究群的凯莱表中，有限矩形需要达到怎样的行列密度，才能在原表中扩张为保留原符号集的拉丁子方。",
+      "statement": "设 $G$ 为任意群，$L$ 为其凯莱表，$X,Y\\subseteq G$ 分别是有限的行指标集与列指标集。矩形 $X\\times Y$ 的符号集为 $S=XY=\\{xy:x\\in X,\\ y\\in Y\\}$，不同符号的个数为 $m=|S|$。设 $|X|>m/2$ 且 $|Y|>2m/3$。证明该矩形包含于 $L$ 的一个 $m\\times m$ 拉丁子方中，且子方的符号集仍是 $S$。也就是说，存在有限行集 $R\\supseteq X$ 和有限列集 $C\\supseteq Y$，满足 $|R|=|C|=m$，使得在 $L$ 限制到 $R\\times C$ 后，每行和每列都恰好出现一次 $S$ 中的每个符号，且没有其他符号。",
+      "title": "Evans–Mammoliti–Wanless 猜想 4.1：凯莱表稠密矩形的扩张"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181755-1C3C-EvansMammolitiWanlessCayleySubsquares",
+  "review_scope": {
+    "boundary_cases": "The premises exclude empty X, empty Y and m = 0. Examples 4.1 and 4.2 show why replacing either strict inequality by a weak one is invalid.",
+    "correspondence": {
+      "conclusion": "The original rows and columns lie in finite sets of size m each, on which every row and column enumerates the original symbols exactly once.",
+      "correspondence": "Finset subset and card capture containment and rectangular order. Pointwise equalities give existence and exclusion for each row and column symbol, and left and right cancellation give uniqueness.",
+      "definitions": "A row index x and a column index y determine the entry xy. The finite product set XY gives the symbols, and m is its cardinality.",
+      "hypotheses": "X and Y are finite subsets of an arbitrary group. The strict bounds on |X|/m and |Y|/m are equivalent to the two natural-number card inequalities in Target.lean.",
+      "reviewer": "site-review-W-X8rVsd-Qia50MYUt0MMVDYPqRLR3_0AkfB_UUQOcE",
+      "scope": "The frozen target is the affirmative form of the original full conjecture for arbitrary groups, including infinite ones. Theorems 4.1, 4.3, and 4.5 and the separate directions in Section 6 do not add assumptions to this target.",
+      "source_statement": "Conjecture 4.1 and the surrounding paragraphs on arXiv:1911.05912v2, p. 9 give the exact thresholds, distinct-symbol count and ambient-group scope. The definition of subsquare appears on p. 2."
+    },
+    "dependencies": "Target.lean uses Mathlib pointwise finite-set multiplication. The two group cancellation laws connect its set equalities to Latin enumeration. The fixed upstream theorem is attached only as proof evidence.",
+    "domains": "The group carrier is Type u with a Group structure. Decidable equality can be supplied classically for any group, and Finset restricts only the indices, not the carrier.",
+    "nonvacuity": "In any group, taking X = Y = {1_G} gives m = 1 and satisfies both inequalities. The identity row and column give a subsquare of order one.",
+    "preparer": "site-publication-289af75db5ec7190ec45f1533d6b98c3304236bd",
+    "reviewer": "site-review-W-X8rVsd-Qia50MYUt0MMVDYPqRLR3_0AkfB_UUQOcE",
+    "source_sha256": "6290720ef0811668dd576b9f0de13a119b85548bf4bc718e97b2eeb0e4f3188e",
+    "target_digest": "b561f5d76dcf65ff518d6d6e7195a3c8599b351e190edfd4cd029ebc0223eaa7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anthony B. Evans",
+      "Adam Mammoliti",
+      "Ian M. Wanless"
+    ],
+    "locator": "arXiv:1911.05912v2, §4 “Extending partial subsquares,” p. 9, Conjecture 4.1 and its surrounding paragraphs.",
+    "path": "README.md",
+    "prior_credit": "Evans, Mammoliti, and Wanless posed Conjecture 4.1 for arbitrary groups. Their Theorem 4.3 proves the abelian case and their Theorem 4.5 gives a sufficient condition under different bounds. TrureTuring contributors formalized a proof of the full conjecture in the cited fixed declaration.",
+    "revision": "289af75db5ec7190ec45f1533d6b98c3304236bd",
+    "sha256": "6290720ef0811668dd576b9f0de13a119b85548bf4bc718e97b2eeb0e4f3188e"
+  },
+  "source_digest": "6290720ef0811668dd576b9f0de13a119b85548bf4bc718e97b2eeb0e4f3188e",
+  "sources": {
+    "README.md": {
+      "sha256": "6290720ef0811668dd576b9f0de13a119b85548bf4bc718e97b2eeb0e4f3188e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\n\nopen scoped Pointwise\n\nuniverse u\n\n/-- Evans–Mammoliti–Wanless, Conjecture 4.1. Each row and column uses the original symbols. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [DecidableEq G] (X Y : Finset G),\n    (X * Y).card < 2 * X.card →\n    2 * (X * Y).card < 3 * Y.card →\n    ∃ R C : Finset G,\n      X ⊆ R ∧ Y ⊆ C ∧\n      R.card = (X * Y).card ∧ C.card = (X * Y).card ∧\n      (∀ r ∈ R, ({r} : Finset G) * C = X * Y) ∧\n      (∀ c ∈ C, R * ({c} : Finset G) = X * Y)\n",
+    "state": "preparing",
+    "target_digest": "b561f5d76dcf65ff518d6d6e7195a3c8599b351e190edfd4cd029ebc0223eaa7"
+  },
+  "target_id": "proposition"
+}
