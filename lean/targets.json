@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181755-1C3C-EvansMammolitiWanlessCayleySubsquares",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be an arbitrary group with Cayley table $L$, and let $X,Y\\subseteq G$ be finite sets of row and column indices. The rectangle on $X\\times Y$ has symbol set $S=XY=\\{xy:x\\in X,\\ y\\in Y\\}$ and $m=|S|$ distinct symbols. Suppose $|X|>m/2$ and $|Y|>2m/3$. Prove that this rectangle is contained in an $m\\times m$ Latin subsquare of $L$ on the same symbol set $S$. In other words, there exist finite sets of rows $R\\supseteq X$ and columns $C\\supseteq Y$ with $|R|=|C|=m$ such that every row and every column of the restriction of $L$ to $R\\times C$ contains each symbol of $S$ exactly once and contains no other symbols.",
+          "title": "Evans–Mammoliti–Wanless Conjecture 4.1 on extending dense rectangles in Cayley tables",
+          "value": "The conjecture gives two strict density thresholds that guarantee a finite rectangle in a group table extends to a Latin subsquare with the same symbols. Examples 4.1 and 4.2 show that replacing either strict inequality with a weak one can make the conclusion fail, even when the other bound remains strict."
+        },
+        "zh": {
+          "statement": "设 $G$ 为任意群，$L$ 为其凯莱表，$X,Y\\subseteq G$ 分别是有限的行指标集与列指标集。矩形 $X\\times Y$ 的符号集为 $S=XY=\\{xy:x\\in X,\\ y\\in Y\\}$，不同符号的个数为 $m=|S|$。设 $|X|>m/2$ 且 $|Y|>2m/3$。证明该矩形包含于 $L$ 的一个 $m\\times m$ 拉丁子方中，且子方的符号集仍是 $S$。也就是说，存在有限行集 $R\\supseteq X$ 和有限列集 $C\\supseteq Y$，满足 $|R|=|C|=m$，使得在 $L$ 限制到 $R\\times C$ 后，每行和每列都恰好出现一次 $S$ 中的每个符号，且没有其他符号。",
+          "title": "Evans–Mammoliti–Wanless 猜想 4.1：凯莱表稠密矩形的扩张",
+          "value": "这一猜想给出两个严格的密度门槛，保证凯莱表中的有限矩形可以扩张为使用同一符号集的拉丁子方。例 4.1 与例 4.2 分别说明，即使另一个门槛保持严格，取等号也可能使结论失效。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anthony B. Evans",
+          "Adam Mammoliti",
+          "Ian M. Wanless"
+        ],
+        "locator": "arXiv:1911.05912v2, §4 “Extending partial subsquares,” p. 9, Conjecture 4.1 and its surrounding paragraphs.",
+        "path": "README.md",
+        "prior_credit": "Evans, Mammoliti, and Wanless posed Conjecture 4.1 for arbitrary groups. Their Theorem 4.3 proves the abelian case and their Theorem 4.5 gives a sufficient condition under different bounds. TrureTuring contributors formalized a proof of the full conjecture in the cited fixed declaration.",
+        "revision": "289af75db5ec7190ec45f1533d6b98c3304236bd",
+        "sha256": "6290720ef0811668dd576b9f0de13a119b85548bf4bc718e97b2eeb0e4f3188e"
+      },
+      "state": "preparing",
+      "target_digest": "b561f5d76dcf65ff518d6d6e7195a3c8599b351e190edfd4cd029ebc0223eaa7"
+    }
+  }
 }
